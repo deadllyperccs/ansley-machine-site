@@ -89,6 +89,23 @@ h2.sect .script{display:block;text-transform:none;letter-spacing:0;font-size:cla
 .formmsg.err{color:var(--wine)}
 .meet .alt{max-width:560px;margin:26px auto 0;text-align:center;font-size:13.5px;color:#f3dfe4}
 .meet .alt a{color:#f2b9c8}
+/* LAUNCH */
+.launch{background:linear-gradient(175deg,#fdf6f8,#f6e9ed)}
+.launch .countwrap{max-width:600px;margin:44px auto 0;background:#fff;border:1px solid #e7dcd4;border-radius:18px;padding:36px 28px 30px;box-shadow:0 8px 24px rgba(122,43,64,.06);text-align:center}
+.launch .digits{display:flex;justify-content:center;gap:clamp(14px,4vw,34px);font-family:'Playfair Display',serif;font-size:clamp(32px,5.5vw,50px);color:var(--wine)}
+.launch .digits div{min-width:2ch;text-align:center}
+.launch .digits div::after{content:attr(data-l);display:block;font-family:Inter;font-size:9.5px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-top:6px}
+.launch .until{font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;color:var(--soft);margin-top:16px}
+.launch .dl{margin-top:26px}
+.dlbtn{display:inline-block;padding:14px 36px;border-radius:99px;background:var(--wine);color:#fff;text-decoration:none;font-size:11.5px;letter-spacing:2.2px;text-transform:uppercase;font-weight:600}
+.dlbtn:hover{filter:brightness(1.08)}
+.dlbtn.locked{background:#eadfe4;color:#b39aa6;cursor:default;filter:none}
+.launch .dlnote{font-size:12.5px;color:var(--soft);margin:12px 0 0}
+.launch .platcard{max-width:600px;margin:30px auto 0;background:#fff;border:1px solid #e7dcd4;border-radius:16px;padding:26px 28px;box-shadow:0 8px 24px rgba(122,43,64,.06)}
+.launch .platcard h3{font-size:16px;letter-spacing:1.5px;text-transform:uppercase;margin:0 0 10px;color:var(--wine)}
+.launch .platcard p{margin:0;font-size:14px;color:var(--soft);text-align:left}
+.launch .platcard .classes{justify-content:flex-start}
+.launch .launchnote{max-width:600px;margin:26px auto 0;text-align:center;font-size:12px;color:var(--soft)}
 /* FOOTER */
 footer{background:#4a1a29;color:#d8a9b6;padding:38px 24px;text-align:center;font-size:12px;letter-spacing:.4px}
 footer .fbrand{font-family:'Playfair Display',serif;font-size:14px;letter-spacing:3px;text-transform:uppercase;color:#f3dfe4}
@@ -106,6 +123,7 @@ footer p{max-width:560px;margin:12px auto 0;font-size:11.5px;line-height:1.7}
     <a href="#story">The Beginning</a>
     <a href="#founder">Founder</a>
     <a href="#team">The Team</a>
+    <a href="#launch">Launch</a>
     <a href="#meet">Meet</a>
   </div>
 </nav>
@@ -204,6 +222,34 @@ footer p{max-width:560px;margin:12px auto 0;font-size:11.5px;line-height:1.7}
   </div>
 </section>
 
+<section class="launch" id="launch">
+  <div class="wrap center fade">
+    <div class="eyebrow">Software Launch</div>
+    <h2 class="sect">The <span class="script">Release</span></h2>
+    <p class="lede">The Ansley Machine is preparing its first software release. On March 1, 2027 the complete package becomes available on this page: the software itself, together with its terms of use and step-by-step installation instructions.</p>
+  </div>
+  <div class="wrap">
+    <div class="countwrap fade">
+      <div class="digits"><div id="cd-d" data-l="days">--</div><div id="cd-h" data-l="hours">--</div><div id="cd-m" data-l="minutes">--</div><div id="cd-s" data-l="seconds">--</div></div>
+      <div class="until">Until launch &middot; March 1, 2027</div>
+      <div class="dl" id="dl-locked">
+        <span class="dlbtn locked">Download unlocks on launch day</span>
+        <p class="dlnote">The download button unlocks here automatically the moment the countdown reaches zero.</p>
+      </div>
+      <div class="dl" id="dl-open" style="display:none">
+        <a class="dlbtn" href="downloads/ansley-machine.zip">Download the package</a>
+        <p class="dlnote">One package for Mac, Windows PC and iPad: the terms of use, the readme, and the software version built for each device.</p>
+      </div>
+    </div>
+    <div class="platcard fade">
+      <h3>Built for three devices</h3>
+      <p>One package covers them all. The readme inside points you to the version built for your device and walks you through installation in a few steps.</p>
+      <div class="classes"><span>Mac</span><span>Windows PC</span><span>iPad</span></div>
+    </div>
+    <p class="launchnote fade">The Ansley Machine is experimental research software. It is not a medical device and not for diagnostic use.</p>
+  </div>
+</section>
+
 <section class="meet" id="meet">
   <div class="wrap center fade">
     <div class="eyebrow">Start a conversation</div>
@@ -253,6 +299,23 @@ form.addEventListener('submit',async ev=>{
     msg.className='formmsg err';msg.textContent=(e&&e.message)?e.message:'Something went wrong. Please try again or email directly.';
   }finally{btn.disabled=false;btn.textContent='Request a meeting'}
 });
+/* LAUNCH COUNTDOWN + AUTO-UNLOCK */
+const LAUNCH_AT=new Date('2027-03-01T00:00:00-08:00');
+const cdIds=['cd-d','cd-h','cd-m','cd-s'];
+const dlLocked=document.getElementById('dl-locked'),dlOpen=document.getElementById('dl-open');
+function launchTick(){
+  const diff=LAUNCH_AT-Date.now();
+  if(diff<=0){
+    if(dlLocked)dlLocked.style.display='none';
+    if(dlOpen)dlOpen.style.display='block';
+    return;
+  }
+  const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),sc=Math.floor(diff%60000/1000);
+  const vals=[d,h,m,sc];
+  cdIds.forEach((id,i)=>{const el=document.getElementById(id);if(el)el.textContent=String(vals[i]).padStart(2,'0')});
+}
+launchTick();
+const launchTimer=setInterval(launchTick,1000);
 </script>
 </body>
 </html>
