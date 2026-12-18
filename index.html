@@ -48,6 +48,8 @@ h2.sect .script{display:block;text-transform:none;letter-spacing:0;font-size:cla
 .what{background:var(--cream-2)}
 .what .grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:44px;align-items:start}
 @media(max-width:760px){.what .grid{grid-template-columns:1fr}}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px;align-items:start}
+@media(max-width:900px){.team-grid{grid-template-columns:1fr}}
 .what .factcard{background:#fff;border:1px solid #e7dcd4;border-radius:16px;padding:26px 28px;box-shadow:0 8px 24px rgba(122,43,64,.06)}
 .what .factcard h3{font-size:16px;letter-spacing:1.5px;text-transform:uppercase;margin:0 0 10px;color:var(--wine)}
 .what .factcard p{margin:0;font-size:14px;color:var(--soft)}
@@ -103,6 +105,7 @@ footer p{max-width:560px;margin:12px auto 0;font-size:11.5px;line-height:1.7}
     <a href="#what">The Machine</a>
     <a href="#story">The Beginning</a>
     <a href="#founder">Founder</a>
+    <a href="#team">The Team</a>
     <a href="#meet">Meet</a>
   </div>
 </nav>
@@ -168,6 +171,31 @@ footer p{max-width:560px;margin:12px auto 0;font-size:11.5px;line-height:1.7}
         <p>Founder of Ansley Health Corporations and its research arm, Ansley Health Labs, and the person behind The Ansley Machine. Ansley directs the project's direction, its science, and every decision about what the machine is allowed to learn.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="what" id="team">
+  <div class="wrap center fade">
+    <div class="eyebrow">The minds behind it</div>
+    <h2 class="sect">Behind the <span class="script">Machine</span></h2>
+    <p class="lede">The Ansley Machine is not built alone. Three working agents keep it honest, each with its own job, and none of them able to mark its own work as finished.</p>
+  </div>
+  <div class="wrap">
+    <div class="team-grid fade">
+      <div class="factcard">
+        <h3>Project Atlas &middot; Oversight</h3>
+        <p>Atlas reviews the work before it counts: the plan for every experiment, the results as they land, and every claim made about them. Nothing becomes official on one set of eyes.</p>
+      </div>
+      <div class="factcard">
+        <h3>EVA &middot; Engineering</h3>
+        <p>EVA builds and maintains the machine's software, the measurement tools behind it, and the records that make every result traceable back to the day it was produced.</p>
+      </div>
+      <div class="factcard">
+        <h3>AIRA &middot; Independent reasoning</h3>
+        <p>AIRA reads the raw results on its own and re-derives the conclusions. When its reading differs from the team's, the difference is investigated before anything moves forward.</p>
+      </div>
+    </div>
+    <div class="disclaimer fade" style="margin-top:34px">What they study, the Machine looks for: red blood cells, white blood cells and platelets in microscope images. Experimental research only; nothing here diagnoses.</div>
   </div>
 </section>
 
